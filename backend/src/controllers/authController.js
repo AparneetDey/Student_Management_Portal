@@ -25,11 +25,14 @@ export const registerAdmin = async (req, res) => {
                 message: "Username and a password of at least 12 characters are required"
             });
         }
+        console.log(await Admin.findOne({username}));
 
         // Check existing Admin
         const existingAdmin = await Admin.findOne({
             username: username.trim()
         });
+        
+        console.log(existingAdmin);
 
         if (existingAdmin) {
             return res.status(409).json({
@@ -39,6 +42,8 @@ export const registerAdmin = async (req, res) => {
 
         // Hash password
         const hashedPassword = await bcrypt.hash(password, 12);
+
+        console.log(hashedPassword);
 
         // Create Admin
         const admin = await Admin.create({
@@ -52,6 +57,7 @@ export const registerAdmin = async (req, res) => {
         });
 
     } catch (error) {
+        console.log(error);
         res.status(500).json({
             message: "Admin registration failed"
         });

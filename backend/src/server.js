@@ -36,6 +36,7 @@ app.use("/api/attendance", attendanceRoutes);
 const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI;
 
+const DB_NAME = "Student_DB";
 // Start server
 async function startServer() {
     try {
@@ -47,7 +48,7 @@ async function startServer() {
             throw new Error("JWT_SECRET is missing in .env file");
         }
 
-        await mongoose.connect(MONGO_URI);
+        await mongoose.connect(`${MONGO_URI}${DB_NAME}`);
 
         console.log("MongoDB Connected Successfully!");
 
